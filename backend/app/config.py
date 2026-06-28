@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 from pydantic_settings import BaseSettings
-from typing import Optional
+from typing import Optional, List
 
 class Settings(BaseSettings):
     # General
@@ -11,6 +11,11 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
     API_PREFIX: str = "/api/v1"
 
+    # Database
+    DATABASE_URL: str = "postgresql+asyncpg://user:pass@localhost:5432/renderai"
+    DATABASE_POOL_SIZE: int = 10
+    DATABASE_MAX_OVERFLOW: int = 20
+
     # Security
     API_USERNAME: str = "admin"
     API_PASSWORD: str = "changeme"
@@ -19,7 +24,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
     # CORS
-    CORS_ORIGINS: list = ["*"]  # Restrict in production
+    CORS_ORIGINS: List[str] = ["*"]
 
     # Paths
     BASE_DIR: Path = Path(__file__).parent.parent
